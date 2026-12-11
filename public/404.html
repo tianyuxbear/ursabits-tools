@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-static-lang="true">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <title>404 — UrsaBits Tools</title>
+    <script src="/theme-init.js"></script>
+    <style>
+      :root,
+      [data-theme="light"] {
+        --bg: #fdfdfd;
+        --surface: #f5f7fb;
+        --fg: #222428;
+        --muted: #5a6475;
+        --border: #dde3ee;
+        --accent: #006cac;
+        --accent-fg: #ffffff;
+      }
+
+      [data-theme="dark"] {
+        --bg: #212737;
+        --surface: #262e42;
+        --fg: #eaedf3;
+        --muted: #9ea9be;
+        --border: #33405e;
+        --accent: #ff8533;
+        --accent-fg: #141720;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: var(--bg);
+        color: var(--fg);
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+          "Courier New", monospace;
+      }
+
+      main {
+        width: 100%;
+        max-width: 28rem;
+        padding: 2rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .code {
+        margin: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .code img {
+        display: block;
+        flex-shrink: 0;
+      }
+
+      h1 {
+        margin: 0.5rem 0 0;
+        font-size: 1.375rem;
+        line-height: 1.3;
+      }
+
+      p {
+        margin: 0.75rem 0 1.5rem;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+        background: var(--accent);
+        color: var(--accent-fg);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      a:hover {
+        opacity: 0.92;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code">
+        <img src="/favicon.svg" width="24" height="24" alt="" />
+        <span>404 · UrsaBits /tools</span>
+      </p>
+      <h1>Page not found</h1>
+      <p>
+        This route does not exist on <strong>tools.ursabits.dev</strong>. All workbench
+        views live at the root URL via query parameters.
+      </p>
+      <a href="/">← Return to Workbench</a>
+    </main>
+  </body>
+</html>
