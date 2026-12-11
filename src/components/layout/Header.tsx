@@ -154,7 +154,9 @@ export function Header({
               className="bg-border hidden h-3.5 w-px md:inline-block"
             />
             <a
-              href="https://ursabits.dev"
+              href={
+                locale === "zh" ? "https://ursabits.dev/zh/" : "https://ursabits.dev/"
+              }
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-accent hidden items-center gap-0.5 text-xs transition-colors md:inline-flex"

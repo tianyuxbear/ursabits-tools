@@ -1,11 +1,14 @@
-import type { Dictionary } from "../../i18n";
+import type { Dictionary, Locale } from "../../i18n";
 
 interface FooterProps {
+  locale: Locale;
   t: Dictionary;
 }
 
-export function Footer({ t }: FooterProps) {
+export function Footer({ locale, t }: FooterProps) {
   const year = new Date().getFullYear();
+  const blogUrl =
+    locale === "zh" ? "https://ursabits.dev/zh/" : "https://ursabits.dev/";
 
   return (
     <footer className="mt-14">
@@ -14,7 +17,7 @@ export function Footer({ t }: FooterProps) {
           <p className="text-muted-foreground">
             © {year}{" "}
             <a
-              href="https://ursabits.dev"
+              href={blogUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-accent font-medium transition-colors"

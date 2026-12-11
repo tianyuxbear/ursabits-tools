@@ -14,6 +14,7 @@ import type { HfWarningCode } from "./core/hfConfigParser";
 import {
   DEFAULT_WORKBENCH_STATE,
   parseStateFromSearch,
+  resolveInitialLocale,
   serializeStateToSearch,
   type ToolTab,
   type WorkbenchState,
@@ -159,13 +160,13 @@ function getInitialTheme(): "dark" | "light" {
 }
 
 function getInitialLocale(): Locale {
+  let stored: string | null = null;
   try {
-    const stored = localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (stored === "en" || stored === "zh") return stored;
+    stored = localStorage.getItem(LOCALE_STORAGE_KEY);
   } catch {
     // ignore
   }
-  return "en";
+  return resolveInitialLocale(window.location.search, stored);
 }
 
 function loadSavedCustomModels(): ModelSpec[] {
@@ -626,7 +627,7 @@ export function App() {
         )}
       </main>
 
-      <Footer t={t} />
+      <Footer locale={locale} t={t} />
     </div>
   );
 }

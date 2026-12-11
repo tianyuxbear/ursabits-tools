@@ -52,6 +52,20 @@ const VALID_KV_PREC: KvPrecision[] = ["bf16", "fp8", "int8", "int4"];
 const VALID_PAR_MODES: ParallelismMode[] = ["tp", "dp-ep"];
 const VALID_STATE_PREC: RecurrentStatePrecision[] = ["fp32", "bf16"];
 
+export function resolveInitialLocale(
+  search: string,
+  storedLocale: string | null
+): "en" | "zh" {
+  const queryLang = new URLSearchParams(search).get("lang");
+  if (queryLang === "en" || queryLang === "zh") {
+    return queryLang;
+  }
+  if (storedLocale === "en" || storedLocale === "zh") {
+    return storedLocale;
+  }
+  return "en";
+}
+
 export function parseStateFromSearch(search: string): WorkbenchState {
   const params = new URLSearchParams(search);
   const tabRaw = params.get("tab") as ToolTab | null;

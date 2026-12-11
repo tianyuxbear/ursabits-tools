@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   DEFAULT_WORKBENCH_STATE,
   parseStateFromSearch,
+  resolveInitialLocale,
   serializeStateToSearch,
   type WorkbenchState,
 } from "../urlState";
@@ -85,5 +86,19 @@ describe("urlState (parsing, clamping, round-trip & defaults)", () => {
     expect(hostile.offloadConditionalMemory).toBe(true);
     expect(hostile.modelId).toBe("__proto__");
     expect(hostile.tab).toBe("roofline");
+  });
+
+  it("resolves initial locale prioritizing valid ?lang= over storedLocale with safe fallbacks", () => {
+    expect(resolveInitialLocale("?lang=zh", "en")).toBe("zh");
+    expect(resolveInitialLocale("?lang=zh", null)).toBe("zh");
+    expect(resolveInitialLocale("?lang=en", "zh")).toBe("en");
+    expect(resolveInitialLocale("?lang=en", null)).toBe("en");
+    expect(resolveInitialLocale("?lang=fr", "zh")).toBe("zh");
+    expect(resolveInitialLocale("?lang=fr", "en")).toBe("en");
+    expect(resolveInitialLocale("?lang=fr", null)).toBe("en");
+    expect(resolveInitialLocale("", "zh")).toBe("zh");
+    expect(resolveInitialLocale("", "en")).toBe("en");
+    expect(resolveInitialLocale("", "invalid")).toBe("en");
+    expect(resolveInitialLocale("", null)).toBe("en");
   });
 });
