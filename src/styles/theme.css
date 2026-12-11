@@ -1,0 +1,124 @@
+/* UrsaBits Tools design tokens — calm two-tone instrument palette aligned with ursabits.dev */
+
+/* Self-hosted Google Sans Code Variable: latin + latin-ext + math subsets only
+   (avoids bundling unused Adlam / Canadian Aboriginal / Cherokee / Old Permic / Syriac scripts) */
+@font-face {
+  font-family: "Google Sans Code Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("@fontsource-variable/google-sans-code/files/google-sans-code-math-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327,
+    U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1,
+    U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5,
+    U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F,
+    U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112,
+    U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5,
+    U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319,
+    U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1,
+    U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB,
+    U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030,
+    U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+
+@font-face {
+  font-family: "Google Sans Code Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("@fontsource-variable/google-sans-code/files/google-sans-code-latin-ext-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Google Sans Code Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url("@fontsource-variable/google-sans-code/files/google-sans-code-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-accent: var(--border-accent);
+
+  --color-viz-orange: var(--viz-orange);
+  --color-viz-cyan: var(--viz-cyan);
+  --color-viz-emerald: var(--viz-emerald);
+  --color-viz-violet: var(--viz-violet);
+  --color-viz-amber: var(--viz-amber);
+  --color-viz-rose: var(--viz-rose);
+
+  --font-mono:
+    "Google Sans Code Variable", "Google Sans Code", "LXGW WenKai Screen",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace;
+  --font-sans:
+    "Google Sans Code Variable", "Google Sans Code", "LXGW WenKai Screen",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+:root,
+[data-theme="light"] {
+  --background: #fdfdfd;
+  --surface: #f5f7fb;
+  --surface-sunken: #eef1f7;
+  --surface-hover: #e8ecf4;
+  --foreground: #222428;
+  --accent: #006cac;
+  --accent-soft: rgba(0, 108, 172, 0.1);
+  --accent-foreground: #ffffff;
+  --muted: #e3e7f0;
+  --muted-foreground: #5a6475;
+  --border: #dde3ee;
+  --border-accent: #006cac;
+
+  --viz-orange: #a83c00;
+  --viz-cyan: #036296;
+  --viz-emerald: #046c4e;
+  --viz-violet: #4f46e5;
+  --viz-amber: #92400e;
+  --viz-rose: #b91c1c;
+}
+
+[data-theme="dark"] {
+  --background: #212737;
+  --surface: #262e42;
+  --surface-sunken: #1c2231;
+  --surface-hover: #2e3850;
+  --foreground: #eaedf3;
+  --accent: #ff8533;
+  --accent-soft: rgba(255, 133, 51, 0.13);
+  --accent-foreground: #141720;
+  --muted: #343f60;
+  --muted-foreground: #9ea9be;
+  --border: #33405e;
+  --border-accent: #ab4b08;
+
+  --viz-orange: #ff8f40;
+  --viz-cyan: #38bdf8;
+  --viz-emerald: #34d399;
+  --viz-violet: #a78bfa;
+  --viz-amber: #f59e0b;
+  --viz-rose: #fb7185;
+}
